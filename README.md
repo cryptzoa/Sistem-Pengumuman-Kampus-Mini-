@@ -210,9 +210,8 @@ CREATE TABLE items (
 
 ---
 
-## 👤 Author
+## 👤 Nama : Rayhan Soeangkupon Lubis (2025806013)
 
-Dibuat sebagai tugas kuliah.
 
 ---
 
