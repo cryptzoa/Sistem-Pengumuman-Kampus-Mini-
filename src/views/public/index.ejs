@@ -1,0 +1,96 @@
+<div class="mb-8">
+  <h1 class="text-2xl font-semibold text-gray-900 mb-2">Pengumuman Kampus</h1>
+  <p class="text-gray-500">Informasi terkini seputar kegiatan akademik</p>
+</div>
+
+<div class="mb-8">
+  <form action="/" method="GET">
+    <div class="flex gap-2">
+      <input
+        type="text"
+        name="search"
+        value="<%= search %>"
+        placeholder="Cari pengumuman..."
+        class="flex-1 px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-200 focus:border-gray-300 transition"
+      />
+      <button
+        type="submit"
+        class="px-5 py-2.5 bg-gray-900 text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition"
+      >
+        Cari
+      </button>
+    </div>
+  </form>
+</div>
+
+<% if (search) { %>
+<div class="mb-6">
+  <p class="text-sm text-gray-500">
+    <% if (totalItems > 0) { %> Ditemukan
+    <span class="font-medium text-gray-700"><%= totalItems %></span> hasil untuk
+    "<span class="font-medium"><%= search %></span>" <% } else { %> Tidak
+    ditemukan hasil untuk "<%= search %>" <% } %>
+    <a href="/" class="text-gray-900 hover:underline ml-2">Lihat semua</a>
+  </p>
+</div>
+<% } %>
+
+<% if (items.length > 0) { %>
+<div class="space-y-4">
+  <% items.forEach((item) => { %>
+  <article
+    class="p-5 bg-white border border-gray-200 rounded-xl hover:border-gray-300 transition"
+  >
+    <div class="flex justify-between items-start gap-4">
+      <div class="flex-1 min-w-0">
+        <h2 class="text-base font-medium text-gray-900 mb-2">
+          <%= item.title %>
+        </h2>
+        <p class="text-sm text-gray-600 leading-relaxed line-clamp-2">
+          <%= item.content %>
+        </p>
+      </div>
+      <div class="text-xs text-gray-400 whitespace-nowrap">
+        <%= new Date(item.created_at).toLocaleDateString('id-ID', { day:
+        'numeric', month: 'short', year: 'numeric' }) %>
+      </div>
+    </div>
+  </article>
+  <% }); %>
+</div>
+
+<% if (totalPages > 1) { %>
+<nav class="mt-8 flex justify-center">
+  <div class="flex items-center gap-1">
+    <% if (currentPage > 1) { %>
+    <a
+      href="/?page=<%= currentPage - 1 %><%= search ? '&search=' + search : '' %>"
+      class="px-3 py-2 text-sm text-gray-500 hover:text-gray-900 transition"
+    >
+      ← Prev
+    </a>
+    <% } %> <% for (let i = 1; i <= totalPages; i++) { %>
+    <a
+      href="/?page=<%= i %><%= search ? '&search=' + search : '' %>"
+      class="px-3 py-2 text-sm rounded-lg transition <%= currentPage === i ? 'bg-gray-900 text-white' : 'text-gray-500 hover:bg-gray-100' %>"
+    >
+      <%= i %>
+    </a>
+    <% } %> <% if (currentPage < totalPages) { %>
+    <a
+      href="/?page=<%= currentPage + 1 %><%= search ? '&search=' + search : '' %>"
+      class="px-3 py-2 text-sm text-gray-500 hover:text-gray-900 transition"
+    >
+      Next →
+    </a>
+    <% } %>
+  </div>
+</nav>
+<p class="text-center text-xs text-gray-400 mt-3">
+  Halaman <%= currentPage %> dari <%= totalPages %>
+</p>
+<% } %> <% } else { %>
+<div class="text-center py-16">
+  <p class="text-gray-400">Belum ada pengumuman</p>
+</div>
+<% } %>

@@ -1,0 +1,101 @@
+<div class="flex items-center justify-between mb-8">
+  <div>
+    <h1 class="text-xl font-semibold text-gray-900">Dashboard</h1>
+    <p class="text-sm text-gray-500">Kelola pengumuman Anda</p>
+  </div>
+  <a
+    href="/admin/announcements/create"
+    class="px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition"
+  >
+    + Buat Pengumuman
+  </a>
+</div>
+
+<div class="grid grid-cols-2 gap-4 mb-8">
+  <div class="p-4 bg-gray-50 rounded-xl">
+    <p class="text-2xl font-semibold text-gray-900"><%= totalItems %></p>
+    <p class="text-sm text-gray-500">Total Pengumuman</p>
+  </div>
+  <div class="p-4 bg-gray-50 rounded-xl">
+    <p class="text-2xl font-semibold text-gray-900"><%= user.name %></p>
+    <p class="text-sm text-gray-500">Admin</p>
+  </div>
+</div>
+
+<div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+  <div class="px-5 py-4 border-b border-gray-100">
+    <h2 class="font-medium text-gray-900">Pengumuman Anda</h2>
+  </div>
+
+  <% if (items.length > 0) { %>
+  <div class="divide-y divide-gray-100">
+    <% items.forEach((item) => { %>
+    <div
+      class="px-5 py-4 flex items-center justify-between gap-4 hover:bg-gray-50 transition"
+    >
+      <div class="flex-1 min-w-0">
+        <p class="font-medium text-gray-900 truncate"><%= item.title %></p>
+        <p class="text-sm text-gray-500 truncate mt-0.5">
+          <%= item.content.substring(0, 80) %>...
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a
+          href="/admin/announcements/<%= item.id %>/edit"
+          class="px-3 py-1.5 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition"
+        >
+          Edit
+        </a>
+        <form
+          action="/admin/announcements/<%= item.id %>?_method=DELETE"
+          method="POST"
+          class="inline"
+          onsubmit="return confirm('Hapus pengumuman ini?')"
+        >
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <button
+            type="submit"
+            class="px-3 py-1.5 text-sm text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition"
+          >
+            Hapus
+          </button>
+        </form>
+      </div>
+    </div>
+    <% }); %>
+  </div>
+
+  <% if (totalPages > 1) { %>
+  <div
+    class="px-5 py-4 border-t border-gray-100 flex items-center justify-between"
+  >
+    <span class="text-sm text-gray-500"
+      >Halaman <%= currentPage %> dari <%= totalPages %></span
+    >
+    <div class="flex gap-2">
+      <% if (currentPage > 1) { %>
+      <a
+        href="/admin/dashboard?page=<%= currentPage - 1 %>"
+        class="px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 rounded-lg transition"
+        >Prev</a
+      >
+      <% } %> <% if (currentPage < totalPages) { %>
+      <a
+        href="/admin/dashboard?page=<%= currentPage + 1 %>"
+        class="px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 rounded-lg transition"
+        >Next</a
+      >
+      <% } %>
+    </div>
+  </div>
+  <% } %> <% } else { %>
+  <div class="px-5 py-12 text-center">
+    <p class="text-gray-400 mb-4">Belum ada pengumuman</p>
+    <a
+      href="/admin/announcements/create"
+      class="text-sm text-gray-900 hover:underline"
+      >Buat pengumuman pertama →</a
+    >
+  </div>
+  <% } %>
+</div>
