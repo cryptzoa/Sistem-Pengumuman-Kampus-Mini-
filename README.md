@@ -212,9 +212,3 @@ CREATE TABLE items (
 
 ## 👤 Nama : Rayhan Soeangkupon Lubis (2025806013)
 
-
----
-
-## 📄 License
-
-ISC
